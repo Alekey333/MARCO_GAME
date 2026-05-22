@@ -1,0 +1,120 @@
+:root {
+    --bg-color: #030305;
+    --neon-cyan: #00F0FF;
+    --neon-red: #FF003C;
+    --neon-green: #00FF41;
+    --neon-blue: #0044FF;
+    --neon-yellow: #FFE600;
+}
+
+body {
+    margin: 0; padding: 0;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle, #111 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden;
+}
+
+.lang-btn {
+    position: absolute; top: 15px; right: 15px;
+    background: rgba(0, 0, 0, 0.8); color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan); padding: 10px 15px; cursor: pointer;
+    font-family: 'Press Start 2P', cursive; font-size: 10px;
+    z-index: 1000; transition: 0.3s;
+}
+.lang-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 15px var(--neon-cyan); }
+
+#gameContainer {
+    position: relative; width: 100vw; height: 100vh;
+    max-width: 900px; max-height: 550px; border: 4px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); background-color: #08080C;
+    overflow: hidden;
+}
+
+#worldRecordHeader {
+    position: absolute; top: 0; left: 0; width: 100%;
+    background: rgba(0, 240, 255, 0.15); padding: 8px 0; text-align: center;
+    font-family: 'Press Start 2P', cursive; font-size: 10px;
+    border-bottom: 2px solid var(--neon-cyan); z-index: 100; text-shadow: 1px 1px #000;
+}
+
+/* Clases de Neón */
+.neon-cyan { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+.neon-red { color: var(--neon-red); text-shadow: 0 0 10px var(--neon-red); }
+.neon-green { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+.neon-yellow { color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow); }
+
+.screen {
+    position: absolute; inset: 0; background: rgba(3, 3, 5, 0.95);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 50; padding: 20px;
+}
+
+.modal-box {
+    background: #0A0A10; border: 3px solid var(--neon-yellow);
+    box-shadow: 0 0 20px rgba(255, 230, 0, 0.3); padding: 30px; width: 85%; max-width: 500px;
+    text-align: center; border-radius: 8px;
+}
+
+.hidden { display: none !important; }
+
+h1 { font-family: 'Press Start 2P', cursive; margin-bottom: 10px; text-align: center; font-size: 24px; }
+
+.instructions-panel {
+    background: rgba(0, 255, 65, 0.05); border: 1px solid var(--neon-green);
+    padding: 15px; width: 85%; text-align: center; margin-bottom: 15px; border-radius: 5px;
+    box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.2);
+}
+.instructions-panel h3 { margin-top: 0; font-family: 'Press Start 2P', cursive; font-size: 14px; }
+.controls-text { color: var(--neon-yellow); font-family: 'Press Start 2P', cursive; font-size: 10px; margin-top: 10px; }
+.small-translation { font-size: 12px; color: #888; margin-top: 5px; }
+
+.player-registration { margin-bottom: 15px; text-align: center; width: 100%; }
+input {
+    background: #000; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); padding: 12px;
+    font-family: 'Press Start 2P', cursive; text-align: center; font-size: 14px; width: 80%; max-width: 300px;
+    text-transform: uppercase; margin-top: 8px;
+}
+input:focus { outline: none; box-shadow: 0 0 15px var(--neon-cyan); }
+
+.button-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+
+.action-btn, .diff-btn {
+    background: rgba(0,0,0,0.6); padding: 12px 20px; font-family: 'Press Start 2P', cursive; font-size: 12px;
+    cursor: pointer; transition: 0.3s; color: white;
+}
+.diff-btn { border: 2px solid gray; }
+.diff-btn.active, .diff-btn:hover { border-color: white; background: rgba(255,255,255,0.2); }
+
+.neon-green-border { border: 2px solid var(--neon-green); color: var(--neon-green); }
+.neon-green-border:hover { background: var(--neon-green); color: black; box-shadow: 0 0 15px var(--neon-green); }
+.neon-blue-border { border: 2px solid var(--neon-blue); color: var(--neon-cyan); }
+.neon-blue-border:hover { background: var(--neon-blue); color: white; box-shadow: 0 0 15px var(--neon-blue); }
+.neon-red-border { border: 2px solid var(--neon-red); color: var(--neon-red); }
+.neon-red-border:hover { background: var(--neon-red); color: white; box-shadow: 0 0 15px var(--neon-red); }
+
+.mt-2 { margin-top: 20px; }
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+#hud {
+    position: absolute; top: 40px; left: 0; width: 100%;
+    display: flex; justify-content: space-between; padding: 0 20px;
+    font-family: 'Press Start 2P', cursive; font-size: 14px;
+    pointer-events: none; z-index: 10; box-sizing: border-box;
+}
+.hud-box { background: rgba(0,0,0,0.7); padding: 10px; border: 1px solid #333; border-radius: 5px; }
+
+ul { list-style: none; padding: 0; text-align: left; margin: 20px 0; }
+li { margin: 10px 0; font-size: 14px; display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 5px; color: white;}
+
+@media (max-width: 600px) {
+    h1 { font-size: 18px; }
+    .instructions-panel { padding: 10px; }
+    .instructions-panel h3 { font-size: 12px; }
+    .action-btn { padding: 10px; font-size: 10px; width: 100%; }
+    .diff-btn { padding: 8px; font-size: 10px; }
+    #hud { font-size: 10px; top: 35px; }
+}

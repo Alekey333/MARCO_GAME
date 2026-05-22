@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>M.A.R.C.O. QUEST: WALL-E EDITION</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="langToggle" class="lang-btn">🇺🇸 EN / 🇪🇸 ES</button>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Monplaisir/8-Bit_Gamer/Monplaisir_-_04_-_Level_1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="gameContainer">
+        <div id="worldRecordHeader">
+            <span id="wrText">🏆 TOP AGENT:</span> 
+            <span id="topAgentName" class="neon-green">---</span> | <span id="topAgentScore" class="neon-green">0</span>
+        </div>
+
+        <div id="startScreen" class="screen">
+            <h1 id="titleText" class="glitch neon-cyan" data-text="M.A.R.C.O. QUEST">M.A.R.C.O. QUEST</h1>
+            
+            <div class="instructions-panel">
+                <h3 id="instTitle" class="neon-green">MISSION BRIEFING</h3>
+                <p id="instText">Help WALL-E gather Data Modules. Avoid Radioactive Barrels and Mutant Bugs.</p>
+                <p id="instEs" class="small-translation">(¡Ayuda a WALL-E a juntar datos y esquivar obstáculos!)</p>
+                <p class="controls-text" id="controlsText">🎮 TAP SCREEN OR SPACE TO JUMP</p>
+            </div>
+
+            <div class="player-registration">
+                <p id="enterNameText" class="neon-cyan">AGENT IDENTIFICATION:</p>
+                <input type="text" id="playerName" placeholder="NAME / NOMBRE" maxlength="12" autocomplete="off">
+            </div>
+            
+            <div class="difficulty-selector">
+                <p id="diffText" style="font-size: 10px; margin-bottom: 5px;">DIFFICULTY / DIFICULTAD:</p>
+                <button class="diff-btn active" data-diff="1" id="btnEasy">EASY</button>
+                <button class="diff-btn" data-diff="2" id="btnNormal">NORMAL</button>
+                <button class="diff-btn" data-diff="3" id="btnHard">HARD</button>
+            </div>
+
+            <div class="button-group">
+                <button id="startBtn" class="action-btn neon-green-border">START MISSION</button>
+                <button id="openRankBtn" class="action-btn neon-blue-border">VIEW RANKINGS</button>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="hud" class="hidden">
+            <div class="hud-box">
+                <span id="hudDataText">DATA:</span> <span id="scoreDisplay" class="neon-yellow">0</span>
+            </div>
+            <div class="hud-box">
+                <span id="hudLivesText">HP:</span> <span id="livesDisplay">❤️❤️❤️</span>
+            </div>
+        </div>
+
+        <div id="rankModal" class="screen hidden" style="background: rgba(0,0,0,0.9);">
+            <div class="modal-box">
+                <h2 id="leaderTitle" class="neon-yellow">🏆 GLOBAL HALL OF FAME</h2>
+                <ul id="topScoresList">
+                    <li>Loading database...</li>
+                </ul>
+                <button id="closeRankBtn" class="action-btn neon-red-border mt-2">CLOSE / CERRAR</button>
+            </div>
+        </div>
+
+        <div id="gameOverScreen" class="screen hidden">
+            <h1 id="gameOverTitle" class="neon-red glitch" data-text="MISSION FAILED">MISSION FAILED</h1>
+            <h2 id="finalAgentName" class="neon-cyan" style="margin-bottom: 10px;">AGENT</h2>
+            
+            <div class="score-card">
+                <p id="finalScoreText">DATA RECOVERED:</p>
+                <h1 id="finalScore" class="neon-yellow" style="font-size: 40px; margin: 10px 0;">0</h1>
+            </div>
+            
+            <button id="saveScoreBtn" class="action-btn neon-blue-border mt-2">UPLOAD TO FIREBASE</button>
+            <button id="restartBtn" class="action-btn neon-green-border mt-2">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
